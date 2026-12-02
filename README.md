@@ -7,12 +7,12 @@ Status: this repository holds the contract and the examples. Nothing runs yet, a
 ## The contract
 
 1. A route is a file under `src/routes`. The path of the file is the URL, as in the Python port.
-2. A `.nexy` file holds a Yidika frontmatter and an HTML template. `{ expression }` in the template is a Yidika expression.
-3. A `layout.nexy` in a folder wraps the pages below it. It receives the page through `{children}` and its metadata through `{metadata}`.
+2. A `.nexy` file holds a Yidika frontmatter and a JSX-like template, the markup Yidika parses natively. `{ expression }` in the template is a Yidika expression.
+3. A `layout.nexy` in a folder wraps the pages below it. It receives the page through `<slot />` and its metadata through `{metadata}`.
 4. An island is a Yidika view compiled with the application, or a React, Preact, Vue, Svelte or Solid component served by the islands runtime. Both carry `client:load`, `client:idle`, `client:visible` or `client:only`.
 5. `yidi` compiles the whole application to one native binary. Development mode keeps the interpreter for a reload under the time it takes to recompile.
 
-Yidika has no JSX and no macros, so the template stays HTML. The Nexy compiler reads it and generates Yidika code for each expression, which keeps the HTML editable by hand and the expressions checked by `yidi`.
+Yidika parses the markup itself, so the frontmatter and the template are one language. The Nexy compiler adds the route, the metadata and the islands, and does not introduce a second template syntax.
 
 ## A page
 
@@ -56,7 +56,7 @@ use { Vite } from "nexy";
 </head>
 <body>
     <SiteNav client:load />
-    <main>{children}</main>
+    <main><slot /></main>
 </body>
 </html>
 ```
