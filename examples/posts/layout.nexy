@@ -11,6 +11,6 @@ use { Vite } from "nexy";
 </head>
 <body>
     <SiteNav client:load />
-    <main>{children}</main>
+    <main><slot /></main>
 </body>
 </html>
