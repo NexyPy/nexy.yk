@@ -1,0 +1,15 @@
+---
+use { get_post } from "../../posts";
+use { Metadata, not_found, set_metadata } from "nexy";
+
+post = get_post(slug)?;
+if (post == null) {
+    return not_found();
+}
+set_metadata(Metadata { title: post.title, description: post.excerpt });
+---
+<article>
+    <h1>{post.title}</h1>
+    <p>{post.excerpt}</p>
+    <Comments post_id={post.id} client:visible />
+</article>
