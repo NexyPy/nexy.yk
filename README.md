@@ -14,6 +14,23 @@ Status: this repository holds the contract and the examples. Nothing runs yet, a
 
 Yidika parses the markup itself, so the frontmatter and the template are one language. The Nexy compiler adds the route, the metadata and the islands, and does not introduce a second template syntax.
 
+## More than `.nexy`
+
+A route file is only the visible part. The Python port also carries:
+
+- **Routing rules**: dynamic segments, catch-all routes, layouts, and the reserved files `notfound.nexy`, `errors.nexy`, `loading.nexy`, `forbidden.nexy` and `unauthorized.nexy`. Redirects, rewrites, response headers, base path and CORS come from the config.
+- **One tree, several view formats**: `.nexy` pages next to `.md`, `.mdx`, `.tsx`, `.jsx`, `.vue`, `.svelte` and Solid in the same `src/routes`, with typed props, slots and layouts.
+- **Rendering modes**: server rendering, client rendering, islands with `client:*` hydration, ISR with `revalidate`, metadata per page, table of contents.
+- **Actions**: a form posts to a handler that validates, executes and serializes, and the same form works without JavaScript. Origin protection is part of it.
+- **Platform services**: sessions, authentication hooks, ORM and migrations, middleware, rate limits, trusted hosts, GZip and health checks.
+- **Components**: `Image`, `Link`, `Audio`, `Video`, `Form`, `Import`, `Template` and `Vite`.
+- **Operations**: the CLI (`dev`, `build`, `start`, `check`, `routes`, `format`, `test`, `new`, `init`, `add`, `migrate`, `skills`, `publish`, `telemetry`), the config settings, the sitemap and `robots.txt`, i18n, the dev toolbar, the browser error overlay and telemetry.
+- **Modules**: `nexy-auth`, `nexy-jobs`, `nexy-storage` and `nexy-mail` are separate Python packages over the project database, published on the registry.
+
+A port that compiles a page is a good start, not a port. The conformance suite has to cover each line above.
+
+The modules are the furthest away: they are Python packages, and Yidika has its own registry (`@yidi/`) with almost no packages yet. A Yidika port would write them again, or call the Python ones across a process boundary.
+
 ## A page
 
 `src/routes/posts/[slug].nexy`
@@ -83,9 +100,11 @@ Everything that runs in the application is Yidika. The client stays JavaScript, 
 
 1. Wait for the three language gaps above, or generate the workarounds in the compiler.
 2. The route compiler: from `.nexy` to the module `yidi` builds, with the markup already in Yidika's own syntax.
-3. The router and the layouts on `net.Server`.
-4. Server rendering and islands.
-5. A conformance suite shared with the other ports, comparing the HTML each one renders.
+3. The router and the layouts on `net.Server`, with the reserved files, redirects, rewrites and headers.
+4. Server rendering, islands, metadata, ISR and actions.
+5. CLI, config, i18n, sitemap, the dev toolbar, the error overlay and telemetry.
+6. The four modules, or the boundary to the Python ones.
+7. A conformance suite shared with the other ports, comparing the HTML each one renders.
 
 ## The other ports
 
