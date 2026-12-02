@@ -82,7 +82,7 @@ Everything that runs in the application is Yidika. The client stays JavaScript, 
 ## Roadmap
 
 1. Wait for the three language gaps above, or generate the workarounds in the compiler.
-2. The template compiler: `.nexy` to `.yk`, with the HTML parsed once at build time.
+2. The route compiler: from `.nexy` to the module `yidi` builds, with the markup already in Yidika's own syntax.
 3. The router and the layouts on `net.Server`.
 4. Server rendering and islands.
 5. A conformance suite shared with the other ports, comparing the HTML each one renders.
